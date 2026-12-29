@@ -153,9 +153,10 @@ export function createAndSeed(db: DatabaseSync): void {
   }
 
   for (let id = 1; id <= TRANSACTIONS; id++) {
-    const customer = pick(customers);
-    const from = Math.max(start, customer.joined);
-    const occurred = from + int(0, (end - from) / DAY_MS) * DAY_MS;
+    const occurred = start + Math.floor(random() ** 0.85 * (totalDays + 1)) * DAY_MS;
+    // Legacy customers predate the window, so an eligible customer always exists.
+    let customer = pick(customers);
+    while (customer.joined > occurred) customer = pick(customers);
     const amount = logNormal(MEDIAN_AMOUNT[customer.segment] * customer.scale, 0.7);
     insertTransaction.run(
       id,
