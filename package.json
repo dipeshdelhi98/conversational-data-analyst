@@ -4,8 +4,14 @@
   "private": true,
   "description": "Ask business questions about banking data in plain English",
   "type": "module",
-  "engines": { "node": ">=22.12" },
-  "workspaces": ["shared", "server", "client"],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
   "scripts": {
     "dev": "concurrently -k -n server,client -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
     "db:seed": "npm run db:seed -w server",
@@ -13,5 +19,8 @@
     "typecheck": "npm run typecheck -w server && npm run typecheck -w client",
     "build": "npm run build -w server && npm run build -w client",
     "start": "npm run start -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
   }
 }
